@@ -3,6 +3,11 @@ on:
   push:
     branches: [main]
   workflow_dispatch:
+
+# Source is fetched with the repository job token. The default token only needs read access.
+permissions:
+  contents: read
+
 jobs:
   verify:
     runs-on: personal-ubuntu
