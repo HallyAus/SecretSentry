@@ -10,6 +10,10 @@ on:
     #   - "src/**/*.js"
     #   - "src/**/*.jsx"
 
+# The default token stays read-only. Each job opts in only to the scopes it uses.
+permissions:
+  contents: read
+
 jobs:
   claude-review:
     # Optional: Filter by PR author
@@ -22,8 +26,7 @@ jobs:
     permissions:
       contents: read
       pull-requests: read
-      issues: read
-      id-token: write
+      id-token: write # Required to mint the OIDC token exchanged for the Claude GitHub App token
 
     steps:
       - name: Checkout repository
@@ -33,7 +36,7 @@ jobs:
 
       - name: Run Claude Code Review
         id: claude-review
-        uses: anthropics/claude-code-action@v1
+        uses: anthropics/claude-code-action@bbf0250c9672175517039bce8e01e0ec1dfc7b23 # v1.0.298
         with:
           claude_code_oauth_token: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
           plugin_marketplaces: 'https://github.com/anthropics/claude-code.git'
